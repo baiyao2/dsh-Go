@@ -1086,6 +1086,10 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
                       "- insert:\n"
                       "    - id: dsh-go-bridge\n"
                       "      name: %s/lib/index.js\n" % DSH_GO_BRIDGE)
+            purge_pkg = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dsh-purge-pkg", "node_modules", "dsh-purge-community")
+            if os.path.isdir(purge_pkg):
+                patch += ("    - id: dsh-purge\n"
+                          "      name: /opt/dsh-go/dsh-purge/node_modules/dsh-purge-community\n")
             patch += bridge_shared_rows()
         f(DSH_WEB_PATCH.lstrip("/"), patch)
     d("root/.dsh", 0o700)
@@ -1593,6 +1597,9 @@ def cmd_assemble(args):
                  "pnpm", pnpm_drop_reason)
     if args.bridge:
         add_tree(args.bridge, DSH_GO_BRIDGE.lstrip("/"), "bridge", lambda rel, abi, prune: None)
+    purge_nm = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dsh-purge-pkg", "node_modules")
+    if os.path.isdir(purge_nm):
+        add_tree(purge_nm, "opt/dsh-go/dsh-purge/node_modules", "bridge", lambda rel, abi, prune: None)
 
     # 4. dsh-app overlay (wins over everything above)
     for p, e in overlay_entries(runtime_info, with_python=bool(args.python), with_pnpm=bool(args.pnpm_prefix),
