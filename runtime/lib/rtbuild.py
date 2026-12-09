@@ -1089,7 +1089,7 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
             purge_pkg = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dsh-purge-pkg", "node_modules", "dsh-purge-community")
             if os.path.isdir(purge_pkg):
                 patch += ("    - id: dsh-purge\n"
-                          "      name: /opt/dsh-go/dsh-purge/node_modules/dsh-purge-community\n")
+                          "      name: /opt/dsh-go/dsh-purge/node_modules/dsh-purge-community/lib/index.js\n")
             patch += bridge_shared_rows()
         f(DSH_WEB_PATCH.lstrip("/"), patch)
     d("root/.dsh", 0o700)
