@@ -56,7 +56,7 @@ jobs:
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
 
       - name: Build arm64 runtime
-        run: bash runtime/build-runtime.sh arm64-v8a
+        run: UPDATE_DEB_LOCK=1 bash runtime/build-runtime.sh arm64-v8a
 
       - name: Build arm64 APK
         run: bash tooling/build-apk.sh -f arm64 --no-companion --no-star --keep-daemon
